@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dynamic Website</title><style>body{font-family:Arial,sans-serif;text-align:center;margin:30px}button{padding:8px 14px;cursor:pointer}</style></head>
+<body><h1>My Dynamic Website</h1><button id="btn">Get Server Time</button><p id="time" role="status"></p>
+<script>document.getElementById("btn").addEventListener("click",async()=>{const output=document.getElementById("time");output.textContent="Loading...";try{const response=await fetch("/api/time");if(!response.ok)throw new Error("Server request failed");const data=await response.json();output.textContent=data.time}catch(error){output.textContent=error.message}});</script></body></html>
